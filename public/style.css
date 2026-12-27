@@ -17,7 +17,7 @@ footer a { display: inline-block; padding: 0.6rem 0.75rem; }
 .home h1 { margin: 2.75rem 0 0; line-height: 0; }
 .wordmark { width: min(270px, 78vw); height: auto; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: bevel; }
 .home p { max-width: 36rem; margin: 3rem 0 0; font-size: 1.25rem; line-height: 1.6; text-wrap: balance; }
-.home .line { margin-top: 1.75rem; font-weight: 500; }
+.home .line { margin-top: 1.75rem; font-size: 1rem; color: #929292; }
 
 .page { flex: 1; width: 100%; max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
 .page .back { display: inline-block; padding: 0.5rem 0; }
