@@ -1,0 +1,12 @@
+# netinetiplay.com
+
+The website of Neti Neti: a front page and the privacy policy its games link to. Plain HTML and CSS in `public/`, no build step.
+
+- **Deploy:** every push to `main` runs `scripts/check.py`, then deploys to the Cloudflare Worker `netinetiplay-com`.
+- **Cloudflare settings:** `scripts/cloudflare.py` shows what differs, `--apply` sets it.
+- **Look at it here:** `python3 -m http.server -d public`
+
+`/privacy/` is linked from inside the games and from Google Play: never move or remove that address. A new game gets its own part under
+"Each game", and the policy is changed before a version that handles data differently comes out.
+
+The Neti Neti name and logo are not free to use.

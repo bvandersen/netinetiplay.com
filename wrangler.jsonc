@@ -1,0 +1,15 @@
+{
+	// A Worker with static assets, as removeextraspaces.com and oraclecardoftheday.com.
+	"name": "netinetiplay-com",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": false,
+	"assets": {
+		"directory": "./public",
+		"not_found_handling": "404-page"
+	},
+	// Cloudflare makes the DNS records and certificates for these on deploy.
+	"routes": [
+		{ "pattern": "netinetiplay.com", "custom_domain": true },
+		{ "pattern": "www.netinetiplay.com", "custom_domain": true }
+	]
+}
