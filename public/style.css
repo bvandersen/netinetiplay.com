@@ -49,16 +49,6 @@ footer a { display: inline-block; padding: 0.6rem 0.75rem; }
 }
 @keyframes drift { to { translate: 0 -1500px; } }
 
-/* Front page: a veil of grain clears from the middle out to the edges, once per load */
-@property --clear { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.veil { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .veil { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: url("/veil.svg"); opacity: 0;
-    --mask: radial-gradient(ellipse 75% 95% at center, transparent calc(var(--clear) - 45%), #000 var(--clear));
-    -webkit-mask-image: var(--mask); mask-image: var(--mask); animation: clear 2.4s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
-}
-@keyframes clear { from { --clear: 0%; opacity: 0.34; } 60% { opacity: 0.26; } to { --clear: 150%; opacity: 0; } }
-
 /* Not found: guesses are crossed out one by one until only "Not this." is left */
 .home .guesses { display: grid; justify-items: center; font-size: 2rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
 .guesses > * { grid-area: 1 / 1; font-weight: inherit; }
@@ -72,4 +62,4 @@ footer a { display: inline-block; padding: 0.6rem 0.75rem; }
 }
 @keyframes guess { 0% { opacity: 0; background-size: 0 2px; } 20%, 45% { opacity: 1; background-size: 0 2px; } 70% { opacity: 1; background-size: 100% 2px; } 100% { opacity: 0; background-size: 100% 2px; } }
 @keyframes arrive { from { opacity: 0; } }
-@media print { body::before, body::after, .veil { display: none; } }
+@media print { body::before, body::after { display: none; } }

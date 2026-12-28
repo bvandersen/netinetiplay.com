@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<!-- Even paper grain that covers the front page for a moment and then clears. Repeats seamlessly both ways. -->
-<filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" stitchTiles="stitch"/>
-<feColorMatrix values="0 0 0 0 .945  0 0 0 0 .937  0 0 0 0 .91  5 0 0 0 -2.6"/>
-</filter>
-<rect width="512" height="512" filter="url(#g)"/>
-</svg>
