@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="640" viewBox="0 0 320 640">
+<!-- Paper grain for the left edge, thinning out inwards. Repeats seamlessly downwards; the page mirrors it for the right edge. -->
+<defs>
+<linearGradient id="f"><stop offset="0" stop-opacity="1"/><stop offset=".25" stop-opacity=".68"/><stop offset=".6" stop-opacity=".3"/><stop offset="1" stop-opacity="0"/></linearGradient>
+<filter id="g" filterUnits="userSpaceOnUse" x="0" y="0" width="320" height="640" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="7" stitchTiles="stitch"/>
+<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="n"/>
+<feComposite in="SourceAlpha" in2="n" operator="arithmetic" k2=".34" k3="1" k4="-.84" result="s"/>
+<feColorMatrix in="s" values="0 0 0 0 .945  0 0 0 0 .937  0 0 0 0 .91  0 0 0 5 0"/>
+</filter>
+</defs>
+<rect width="320" height="640" fill="url(#f)" filter="url(#g)"/>
+</svg>
