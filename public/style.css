@@ -38,7 +38,8 @@ footer a { display: inline-block; padding: 0.6rem 0.75rem; }
 /* Paper grain at the outer edges; it drifts at a quarter of the scroll speed where the browser can (no script) */
 @media (min-width: 56rem) {
   body::before, body::after { content: ""; position: fixed; z-index: -1; top: 0; left: 0; height: calc(100vh + 1500px);
-    width: min(20rem, 50vw - 21rem); background: url("/grain.svg") 0 0 / 100% 640px repeat-y; opacity: 0.24; pointer-events: none; }
+    width: min(20rem, 50vw - 21rem); background: url("/grain.svg") 0 0 / 320px 640px repeat-y; opacity: 0.24;
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); mask-image: linear-gradient(90deg, #000 40%, transparent); pointer-events: none; }
   body::after { left: auto; right: 0; scale: -1 1; }
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -47,4 +48,28 @@ footer a { display: inline-block; padding: 0.6rem 0.75rem; }
   }
 }
 @keyframes drift { to { translate: 0 -1500px; } }
-@media print { body::before, body::after { display: none; } }
+
+/* Front page: a veil of grain clears from the middle out to the edges, once per load */
+@property --clear { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.veil { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .veil { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: url("/veil.svg"); opacity: 0;
+    --mask: radial-gradient(ellipse 75% 95% at center, transparent calc(var(--clear) - 45%), #000 var(--clear));
+    -webkit-mask-image: var(--mask); mask-image: var(--mask); animation: clear 2.4s cubic-bezier(0.45, 0, 0.35, 1) backwards; }
+}
+@keyframes clear { from { --clear: 0%; opacity: 0.34; } 60% { opacity: 0.26; } to { --clear: 150%; opacity: 0; } }
+
+/* Not found: guesses are crossed out one by one until only "Not this." is left */
+.home .guesses { display: grid; justify-items: center; font-size: 2rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+.guesses > * { grid-area: 1 / 1; font-weight: inherit; }
+.guesses span { opacity: 0; color: var(--soft); background: linear-gradient(var(--ink), var(--ink)) 0 58% / 0 2px no-repeat; }
+.home .guesses + p { margin-top: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .guesses span { animation: guess 1.5s ease-in-out 0.3s; }
+  .guesses span:nth-child(2) { animation-delay: 1.7s; }
+  .guesses span:nth-child(3) { animation-delay: 3.1s; }
+  .guesses b { animation: arrive 0.9s ease-out 4.5s backwards; }
+}
+@keyframes guess { 0% { opacity: 0; background-size: 0 2px; } 20%, 45% { opacity: 1; background-size: 0 2px; } 70% { opacity: 1; background-size: 100% 2px; } 100% { opacity: 0; background-size: 100% 2px; } }
+@keyframes arrive { from { opacity: 0; } }
+@media print { body::before, body::after, .veil { display: none; } }

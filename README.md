@@ -12,4 +12,4 @@ The website of Neti Neti: a front page and the privacy policy its games link to.
 The Neti Neti name and logo are not free to use.
 
 The token for the settings script is on the owner's laptop only (`~/.config/netinetiplay-cloudflare-token`; the same one is the repository's
-deploy secret). Mail to hello@netinetiplay.com is forwarded by Cloudflare Email Routing.
+deploy secret). Mail to hey@netinetiplay.com is forwarded by Cloudflare Email Routing.
