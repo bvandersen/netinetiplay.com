@@ -15,6 +15,7 @@ for page in root.rglob("*.html"):
             if f'id="{link[1:]}"' not in text:
                 bad.append(f"{page}: no {link}")
         elif link.startswith("/"):
+            link = link.split("?")[0]
             target = root / link.lstrip("/")
             if not (target / "index.html" if link.endswith("/") else target).is_file():
                 bad.append(f"{page}: {link} leads nowhere")
