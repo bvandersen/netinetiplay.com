@@ -1,6 +1,6 @@
 # netinetiplay.com
 
-The website of Neti Neti: a front page and the privacy policy its games link to. Plain HTML and CSS in `public/`, no build step.
+The website of Neti Neti: a front page, the privacy policy its games link to, and a page for parents (`/harmonini/`: linked from nowhere and `noindex` until Harmonini is released). Plain HTML and CSS in `public/`, no build step.
 
 - **Deploy:** every push to `main` runs `scripts/check.py`, then deploys to the Cloudflare Worker `netinetiplay-com`.
 - **Cloudflare settings:** `scripts/cloudflare.py` shows what differs, `--apply` sets it.
